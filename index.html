@@ -712,6 +712,9 @@
       titoloModale.textContent = titolo;
       boxEsito.className = "esito";
       boxEsito.innerHTML = "";
+      btnInvia.style.display = "block";
+      btnInvia.disabled = false;
+      btnInvia.textContent = "Sblocca e Scarica la Guida PDF";
       modale.classList.add("open");
       modale.setAttribute("aria-hidden", "false");
       setTimeout(function () {
@@ -779,13 +782,14 @@
         });
       } catch (err) {}
 
+      btnInvia.style.display = "none";
       sbloccaSezioneConfronto(true);
 
       boxEsito.className = "esito show";
       boxEsito.innerHTML =
         '<a class="pdf-download-link" href="' + URL_PDF_GUIDA + '" download>Scarica la Guida Gratuita (5 Passaggi)</a>' +
         '<div class="esito-msg"><strong>Perfetto, ' + (nome || "ciao") + "!</strong> La tua richiesta è stata registrata e hai sbloccato anche la sezione <em>Solo Se Vuoi Confrontarti</em> nella pagina.</div>" +
-        '<button type="button" class="btn-book btn-dark" onclick="chiudiModaleEVaiAlConfronto()">Vai a Solo Se Vuoi Confrontarti</button>';
+        '<button type="button" class="btn-book btn-dark" onclick="chiudiModaleEVaiAlConfronto()">Scopri le opzioni di confronto</button>';
 
       btnInvia.disabled = false;
       btnInvia.textContent = "Sblocca e Scarica la Guida PDF";
