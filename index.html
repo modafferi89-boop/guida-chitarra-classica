@@ -465,21 +465,6 @@
     .esito.show {
       display: block;
     }
-
-    .pdf-download-link {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      background: var(--gold);
-      color: #ffffff;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    .pdf-download-link:hover {
-      background: var(--gold-hover);
-    }
   </style>
 </head>
 <body>
@@ -518,7 +503,7 @@
               <span class="formula-price">Gratuito</span>
             </div>
             <div class="formula-meta">Chitarra classica · Studio breve e costante</div>
-            <div class="live-pill">Download immediato a schermo dopo l'invio</div>
+            <div class="live-pill">Download automatico a schermo dopo l'invio</div>
             <ul class="formula-points">
               <li><strong>1. Postura senza tensioni:</strong> assetto naturale senza irrigidire spalle o schiena.</li>
               <li><strong>2. Accordatura prima di tutto:</strong> corde corrette fin dall'inizio per educare l'orecchio.</li>
@@ -569,7 +554,7 @@
         <button type="button" class="modal-close" onclick="chiudiModale()" aria-label="Chiudi">&times;</button>
       </div>
       <p class="modal-sub" id="sottotitoloModale">
-        Compila i campi per sbloccare subito il download della <strong>Guida Pratica Didattica — Chitarra Classica (5 Passaggi)</strong> direttamente a schermo. I dati sono trattati nel rispetto dell'informativa privacy (v1.0) per fornirti la guida e l'eventuale riscontro richiesto.
+        Compila i campi per avviare subito il download della <strong>Guida Pratica Didattica — Chitarra Classica (5 Passaggi)</strong>. I dati sono trattati nel rispetto dell'informativa privacy (v1.0) per fornirti la guida e l'eventuale riscontro richiesto.
       </p>
 
       <form id="formGuida">
@@ -654,6 +639,15 @@
       }
     }
 
+    function avviaDownloadAutomatico() {
+      const linkTemp = document.createElement("a");
+      linkTemp.href = URL_PDF_GUIDA;
+      linkTemp.setAttribute("download", URL_PDF_GUIDA);
+      document.body.appendChild(linkTemp);
+      linkTemp.click();
+      document.body.removeChild(linkTemp);
+    }
+
     function chiudiModaleEVaiAlConfronto() {
       chiudiModale();
       if (sezioneConfronto) {
@@ -685,7 +679,7 @@
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
       btnInvia.disabled = true;
-      btnInvia.textContent = "Registrazione e preparazione PDF...";
+      btnInvia.textContent = "Registrazione e avvio download...";
 
       const nome = nomeInput.value.trim();
       const email = emailInput.value.trim();
@@ -729,12 +723,12 @@
 
       btnInvia.style.display = "none";
       sbloccaSezioneConfronto(false);
+      avviaDownloadAutomatico();
 
       boxEsito.className = "esito show";
       boxEsito.innerHTML =
-        '<a class="pdf-download-link" href="' + URL_PDF_GUIDA + '" download>Scarica la Guida Gratuita (5 Passaggi)</a><br /><br />' +
-        "<strong>Perfetto, " + (nome || "ciao") + "!</strong> La tua richiesta è stata registrata e hai sbloccato anche la sezione <em>Valutiamo Insieme il Prossimo Passo</em> nella pagina.<br /><br />" +
-        '<button type="button" class="btn-book btn-dark" onclick="chiudiModaleEVaiAlConfronto()">Scopri le opzioni di confronto</button>';
+        "<strong>Perfetto, " + (nome || "ciao") + "!</strong> Il download della guida è partito in automatico e hai sbloccato anche la sezione <em>Valutiamo Insieme il Prossimo Passo</em> nella pagina.<br /><br />" +
+        '<button type="button" class="btn-book btn-dark" onclick="chiudiModaleEVaiAlConfronto()">Vai a &quot;Valutiamo Insieme il Prossimo Passo&quot;</button>';
 
       btnInvia.disabled = false;
       btnInvia.textContent = "Sblocca e Scarica la Guida PDF";
