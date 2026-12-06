@@ -536,7 +536,7 @@
       <section class="group-col" id="sezioneConfronto">
         <div class="group-banner">
           <div class="group-tag">Passo 5 · Senza vincoli</div>
-          <h2 class="group-title">Solo Se Vuoi Confrontarti</h2>
+          <h2 class="group-title">Valutiamo Insieme il Prossimo Passo</h2>
           <div class="group-code">Modalità: <code>Google Meet · Taurianova (RC)</code></div>
         </div>
 
@@ -661,12 +661,6 @@
       }
     }
 
-    try {
-      if (localStorage.getItem(UNLOCK_STORAGE_KEY) === "1") {
-        sbloccaSezioneConfronto(false);
-      }
-    } catch (err) {}
-
     function apriModuloGuida(origine, titolo) {
       origineInput.value = origine;
       titoloModale.textContent = titolo;
@@ -734,12 +728,12 @@
       } catch (err) {}
 
       btnInvia.style.display = "none";
-      sbloccaSezioneConfronto(true);
+      sbloccaSezioneConfronto(false);
 
       boxEsito.className = "esito show";
       boxEsito.innerHTML =
         '<a class="pdf-download-link" href="' + URL_PDF_GUIDA + '" download>Scarica la Guida Gratuita (5 Passaggi)</a><br /><br />' +
-        "<strong>Perfetto, " + (nome || "ciao") + "!</strong> La tua richiesta è stata registrata e hai sbloccato anche la sezione <em>Solo Se Vuoi Confrontarti</em> nella pagina.<br /><br />" +
+        "<strong>Perfetto, " + (nome || "ciao") + "!</strong> La tua richiesta è stata registrata e hai sbloccato anche la sezione <em>Valutiamo Insieme il Prossimo Passo</em> nella pagina.<br /><br />" +
         '<button type="button" class="btn-book btn-dark" onclick="chiudiModaleEVaiAlConfronto()">Scopri le opzioni di confronto</button>';
 
       btnInvia.disabled = false;
